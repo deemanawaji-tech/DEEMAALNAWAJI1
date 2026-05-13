@@ -1,0 +1,95 @@
+[gd_scene load_steps=8 format=3 uid="uid://66pl56ags3lm"]
+
+[ext_resource type="FontFile" uid="uid://cvibb5ip2ldwv" path="res://platformer_assets/m6x11.ttf" id="1_4w7f0"]
+[ext_resource type="Script" uid="uid://bf0dvok8frm7h" path="res://lose_new.gd" id="1_m111v"]
+[ext_resource type="Texture2D" uid="uid://bogguueorvrfq" path="res://platformer_assets/big_.png" id="2_0221e"]
+[ext_resource type="Texture2D" uid="uid://btvsrlgxwey7k" path="res://platformer_assets/big_pressed.png" id="3_m111v"]
+[ext_resource type="Script" uid="uid://cwqgivfycq48a" path="res://lode_new.gd" id="5_1e3x2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1e3x2"]
+font = ExtResource("1_4w7f0")
+font_size = 41
+
+[sub_resource type="LabelSettings" id="LabelSettings_a18vk"]
+font = ExtResource("1_4w7f0")
+font_size = 76
+
+[node name="lose new" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m111v")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.336661, 0.345558, 0.395782, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 12.0
+offset_right = 398.0
+offset_bottom = 55.0
+text = "your lose"
+label_settings = SubResource("LabelSettings_1e3x2")
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 54.0
+offset_right = 458.0
+offset_bottom = 97.0
+text = "your score is : "
+label_settings = SubResource("LabelSettings_1e3x2")
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 93.0
+offset_right = 468.0
+offset_bottom = 209.0
+texture_normal = ExtResource("2_0221e")
+texture_pressed = ExtResource("3_m111v")
+
+[node name="Label" type="Label" parent="TextureButton"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 16.0
+offset_right = 195.0
+offset_bottom = 91.0
+text = "play"
+label_settings = SubResource("LabelSettings_a18vk")
+
+[node name="TextureButton2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 205.0
+offset_right = 465.0
+offset_bottom = 322.0
+texture_normal = ExtResource("2_0221e")
+texture_pressed = ExtResource("3_m111v")
+
+[node name="Label" type="Label" parent="TextureButton2"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 9.0
+offset_right = 222.0
+offset_bottom = 100.0
+text = "exet"
+label_settings = SubResource("LabelSettings_a18vk")
+script = ExtResource("5_1e3x2")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_2_pressed"]

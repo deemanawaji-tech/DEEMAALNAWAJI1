@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3 uid="uid://b5liqbcgy8tfy"]
+
+[ext_resource type="Script" uid="uid://bdqfpc0fm5tjw" path="res://main_menu.gd" id="1_7vrkn"]
+
+[node name="MAIN MENU" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 2.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7vrkn")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.928
+anchor_bottom = 0.925
+offset_top = 3.0
+offset_right = 45.08
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.460305, 0.624958, 0.535883, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 97.0
+offset_top = 105.0
+offset_right = 487.0
+offset_bottom = 237.0
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+text = "المستوى الاول "
+
+[node name="Button2" type="Button" parent="VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+text = "المستوى الثاني "
+
+[node name="Button3" type="Button" parent="VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+text = "الخروج من اللعبة "
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
